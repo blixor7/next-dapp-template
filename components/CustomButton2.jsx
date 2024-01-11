@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
 const CustomButton2 = ({
+  active,
   bgColor,
   textColor,
   borderColor,
@@ -9,11 +10,20 @@ const CustomButton2 = ({
   handleClick,
   isDisabled,
   isLoading,
-  hoverBorderColor
+  hoverBorderColor,
 }) => {
+  const handleClickWithEffect = () => {
+    handleClick();
+  };
+
   return (
     <div
-      className={`hover:bg-[#D0F500] rounded-full py-4 border border-solid border-${borderColor} hover:${hoverBorderColor} flex justify-center w-full hover:bg-opacity-70 duration-500 cursor-pointer group`}
+      className={`${
+        active
+          ? `bg-[#D0F500] border-black`
+          : `hover:bg-[#D0F500] border-${borderColor}`
+      } rounded-full py-4 border border-solid flex justify-center w-full hover:bg-opacity-70 duration-500 cursor-pointer group`}
+      onClick={handleClickWithEffect}
     >
       {isLoading ? (
         <>
@@ -23,7 +33,6 @@ const CustomButton2 = ({
       ) : (
         <button
           className={`text-${textColor} font-semibold group-hover:font-bold duration-500`}
-          onClick={handleClick}
           disabled={isDisabled}
         >
           {name}
@@ -34,42 +43,3 @@ const CustomButton2 = ({
 };
 
 export default CustomButton2;
-
-// import React, { useState } from "react";
-// import { AiOutlineLoading3Quarters } from "react-icons/ai";
-
-// const CustomButton2 = ({ active, onClick, isDisabled, isLoading, name }) => {
-//   const [hover, setHover] = useState(false);
-
-//   const handleMouseEnter = () => {
-//     setHover(true);
-//   };
-
-//   const handleMouseLeave = () => {
-//     setHover(false);
-//   };
-
-//   return (
-//     <div
-//       className={`bg-${
-//         active ? "D0F500" : hover ? "D0F500" : "white"
-//       } rounded-full py-4 border border-solid border-black flex justify-center w-full hover:bg-opacity-70 duration-500 cursor-pointer group`}
-//       onClick={onClick}
-//       onMouseEnter={handleMouseEnter}
-//       onMouseLeave={handleMouseLeave}
-//       disabled={isDisabled}
-//     >
-//       {isLoading ? (
-//         <AiOutlineLoading3Quarters className="w-5 h-5 animate-spin text-sky-500" />
-//       ) : (
-//         <button
-//           className={`text-black font-semibold group-hover:font-bold duration-500`}
-//         >
-//           {name}
-//         </button>
-//       )}
-//     </div>
-//   );
-// };
-
-// export default CustomButton2;
